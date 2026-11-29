@@ -118,7 +118,7 @@ CHAR_ADVANCE = 6  # glyph width + 1 pixel tracking
 
 def text_width(text, scale):
     """Pixel width of text at the given integer scale."""
-    return len(text) * CHAR_ADVANCE * scale - scale
+    return (len(text) * CHAR_ADVANCE - 1) * scale
 
 
 def wrap_text(text, max_chars):
@@ -416,7 +416,7 @@ def draw_lead(canvas):
 
 def draw_second(canvas):
     y = 478
-    for col, x in enumerate((MARGIN, 536)):
+    for col, x in enumerate([MARGIN, 536]):
         story = SECOND[col]
         canvas.draw_text(x, y, story["kicker"], 2, story["color"])
         headline_y = y + 20
@@ -509,7 +509,7 @@ def encode_png(canvas):
 def output_path():
     """Resolve the output file without ever depending on the cwd."""
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or DEFAULT_OUTPUT_DIR
-    path = Path(out_dir) / "entry.png"
+    path = Path(out_dir).joinpath("entry.png")
     if not Path(out_dir).is_dir():
         path = HERE / "entry.png"
     return path
